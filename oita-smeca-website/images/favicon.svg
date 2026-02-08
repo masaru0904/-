@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#004b93"/>
+      <stop offset="50%" style="stop-color:#0066b3"/>
+      <stop offset="100%" style="stop-color:#0080cc"/>
+    </linearGradient>
+  </defs>
+  <!-- 正六角形 -->
+  <polygon points="16,1 30,9 30,23 16,31 2,23 2,9" fill="url(#blueGrad)"/>
+  <!-- Sマーク -->
+  <path d="M11,11 Q11,8 16,8 Q21,8 21,11 Q21,14 16,16 Q11,18 11,21 Q11,24 16,24 Q21,24 21,21" 
+        fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

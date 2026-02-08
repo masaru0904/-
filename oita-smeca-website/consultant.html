@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中小企業診断士とは | 大分県中小企業診断士協会</title>
+    <meta name="description" content="中小企業診断士の役割、資格取得の方法、活躍分野、報酬の考え方についてご紹介します。">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            padding: calc(var(--header-height) + var(--spacing-16)) 0 var(--spacing-16);
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .page-hero h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-4);
+        }
+
+        .page-hero p {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-6);
+            font-size: var(--font-size-sm);
+            opacity: 0.8;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-section {
+            padding: var(--spacing-16) 0;
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--color-gray-50);
+        }
+
+        .role-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-12);
+            align-items: center;
+        }
+
+        .role-content h2 {
+            font-size: var(--font-size-3xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-6);
+            line-height: 1.4;
+        }
+
+        .role-content p {
+            line-height: 1.9;
+            margin-bottom: var(--spacing-4);
+            color: var(--color-gray-700);
+        }
+
+        .role-image {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: var(--radius-xl);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .feature-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-8);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: var(--radius-full);
+            margin: 0 auto var(--spacing-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+        }
+
+        .feature-card h3 {
+            font-size: var(--font-size-xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .feature-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+            line-height: 1.7;
+        }
+
+        .step-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--spacing-4);
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-flow::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 60px;
+            right: 60px;
+            height: 4px;
+            background: var(--color-gray-200);
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: var(--radius-full);
+            margin: 0 auto var(--spacing-4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            border: 5px solid var(--color-white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-item h4 {
+            font-size: var(--font-size-lg);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .step-item p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .field-item {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--color-accent);
+        }
+
+        .field-item h4 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .field-item p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+        }
+
+        .fee-table {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fee-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fee-table th,
+        .fee-table td {
+            padding: var(--spacing-4) var(--spacing-6);
+            text-align: left;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .fee-table th {
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+        }
+
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fee-table tr:hover {
+            background: var(--color-gray-50);
+        }
+
+        .external-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .external-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4);
+            padding: var(--spacing-6);
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .external-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .external-link-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--color-gray-100);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+        }
+
+        .external-link span {
+            font-weight: 600;
+            color: var(--color-gray-800);
+        }
+
+        @media (max-width: 1024px) {
+            .role-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-flow {
+                flex-direction: column;
+                gap: var(--spacing-6);
+            }
+
+            .step-flow::before {
+                display: none;
+            }
+
+            .field-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .feature-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .external-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="大分県中小企業診断士協会" class="logo-icon-img">
+                <div class="logo-text">大分県中小企業診断士協会<span>Oita SME Management Consultants Association</span></div>
+            </a>
+            <nav class="nav" id="main-nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">協会について</a>
+                <a href="consultant.html" class="nav-link active">診断士とは</a>
+                <a href="services.html" class="nav-link">企業の方へ</a>
+                <a href="members.html" class="nav-link">会員専用</a>
+                <a href="news.html" class="nav-link">お知らせ</a>
+                <a href="contact.html" class="nav-link">お問い合わせ</a>
+            </nav>
+            <div class="header-actions"><a href="contact.html" class="btn btn-primary">無料相談</a></div>
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="メニューを開く"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <a href="index.html">ホーム</a><a href="about.html">協会について</a><a href="consultant.html">中小企業診断士とは</a>
+        <a href="services.html">企業の方へ</a><a href="members.html">会員専用</a><a href="news.html">お知らせ</a><a
+            href="contact.html">お問い合わせ</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb"><a href="index.html">ホーム</a><span>/</span><span>中小企業診断士とは</span></div>
+            <h1>中小企業診断士とは</h1>
+            <p>国が認める唯一の経営コンサルタント資格</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="role-container">
+                <div class="role-content">
+                    <h2>中小企業の経営課題を<br>共に解決するパートナー</h2>
+                    <p>中小企業診断士は、中小企業の経営課題に対応するための診断・助言を行う専門家です。法律上の国家資格として、「中小企業支援法」第11条に基づき、経済産業大臣が登録します。</p>
+                    <p>中小企業基本法では、中小企業者が経営資源を確保するための業務に従事する者として位置づけられており、公的支援事業だけでなく、民間でも経営コンサルタントとして幅広く活躍しています。</p>
+                    <p>企業の成長戦略の策定支援から、資金調達、人材育成、海外展開まで、経営に関するあらゆる相談に対応します。</p>
+                </div>
+                <div class="role-image">
+                    <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">診断士の強み</h2>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <h3>国家資格</h3>
+                    <p>経済産業大臣が認定する唯一の経営コンサルタント資格。高い専門性と倫理観を持っています。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                    </div>
+                    <h3>幅広い知識</h3>
+                    <p>経営戦略、財務、マーケティング、人事、IT など、経営全般の知識を有しています。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>ネットワーク</h3>
+                    <p>診断士協会を通じた全国ネットワークで、専門家同士の連携や情報共有が可能です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="become">
+        <div class="container">
+            <h2 class="section-title">診断士になるには</h2>
+            <div class="step-flow">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4>1次試験</h4>
+                    <p>7科目の筆記試験<br>（マークシート）</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4>2次試験</h4>
+                    <p>筆記試験＋<br>口述試験</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4>実務補習</h4>
+                    <p>15日以上の<br>実務経験</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h4>登録</h4>
+                    <p>経済産業大臣<br>への登録</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: var(--spacing-12);">
+                <a href="https://www.j-smeca.jp/contents/007_shiken.html" target="_blank"
+                    class="btn btn-primary">試験情報を見る（外部サイト）</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">活躍する分野</h2>
+            <div class="field-grid">
+                <div class="field-item">
+                    <h4>経営戦略</h4>
+                    <p>事業計画・中期経営計画策定</p>
+                </div>
+                <div class="field-item">
+                    <h4>財務・会計</h4>
+                    <p>資金繰り・財務分析・改善</p>
+                </div>
+                <div class="field-item">
+                    <h4>マーケティング</h4>
+                    <p>販路開拓・ブランディング</p>
+                </div>
+                <div class="field-item">
+                    <h4>人事・組織</h4>
+                    <p>人材育成・組織改革</p>
+                </div>
+                <div class="field-item">
+                    <h4>生産管理</h4>
+                    <p>業務改善・生産性向上</p>
+                </div>
+                <div class="field-item">
+                    <h4>IT・DX</h4>
+                    <p>デジタル化支援・IT導入</p>
+                </div>
+                <div class="field-item">
+                    <h4>事業承継・M&A</h4>
+                    <p>後継者問題・事業譲渡</p>
+                </div>
+                <div class="field-item">
+                    <h4>創業支援</h4>
+                    <p>ビジネスプラン・資金調達</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="fee">
+        <div class="container">
+            <h2 class="section-title">報酬の考え方</h2>
+            <div class="fee-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>業務内容</th>
+                            <th>報酬目安</th>
+                            <th>備考</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>経営相談（初回）</td>
+                            <td>無料</td>
+                            <td>1時間程度</td>
+                        </tr>
+                        <tr>
+                            <td>経営診断</td>
+                            <td>10万円〜</td>
+                            <td>企業規模により変動</td>
+                        </tr>
+                        <tr>
+                            <td>補助金申請支援</td>
+                            <td>成功報酬型が多い</td>
+                            <td>採択時に補助金額の10%程度</td>
+                        </tr>
+                        <tr>
+                            <td>顧問契約</td>
+                            <td>月額3万円〜</td>
+                            <td>支援内容により変動</td>
+                        </tr>
+                        <tr>
+                            <td>セミナー講師</td>
+                            <td>1回2〜5万円程度</td>
+                            <td>時間・内容により変動</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p
+                style="text-align: center; margin-top: var(--spacing-6); color: var(--color-gray-500); font-size: var(--font-size-sm);">
+                ※上記は目安です。具体的な報酬は、業務内容・規模等により個別にお見積りいたします。
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">関連リンク</h2>
+            <div class="external-links">
+                <a href="https://www.j-smeca.jp/" target="_blank" class="external-link">
+                    <div class="external-link-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg></div>
+                    <span>中小企業診断協会（J-SMECA）</span>
+                </a>
+                <a href="https://www.chusho.meti.go.jp/" target="_blank" class="external-link">
+                    <div class="external-link-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg></div>
+                    <span>中小企業庁</span>
+                </a>
+                <a href="https://www.meti.go.jp/" target="_blank" class="external-link">
+                    <div class="external-link-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg></div>
+                    <span>経済産業省</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">診断士への相談をお考えですか？</h2>
+                <p class="cta-description">まずはお気軽にご相談ください。初回相談は無料です。</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-accent">お問い合わせ</a>
+                    <a href="services.html" class="btn"
+                        style="background: rgba(255,255,255,0.2); color: white;">サービス一覧</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="大分県中小企業診断士協会" class="footer-logo-icon-img">
+                        <div class="footer-logo-text">大分県中小企業診断士協会</div>
+                    </div>
+                    <p>中小企業診断士は、経済産業大臣が認定する唯一の経営コンサルタント資格です。</p>
+                </div>
+                <div class="footer-nav">
+                    <h4>メニュー</h4>
+                    <ul>
+                        <li><a href="about.html">協会について</a></li>
+                        <li><a href="consultant.html">中小企業診断士とは</a></li>
+                        <li><a href="services.html">企業の方へ</a></li>
+                        <li><a href="news.html">お知らせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h4>サービス</h4>
+                    <ul>
+                        <li><a href="services.html#consulting">経営相談</a></li>
+                        <li><a href="services.html#subsidy">補助金申請支援</a></li>
+                        <li><a href="services.html#succession">事業承継支援</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>お問い合わせ</h4>
+                    <p>〒870-0037<br>大分市東春日町17番20号<br>ソフトパークセンタービル2F</p>
+                    <p class="tel">TEL: 097-538-9123</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 一般社団法人 大分県中小企業診断士協会</p>
+                <div class="footer-links"><a href="#">プライバシーポリシー</a><a href="#">サイトマップ</a></div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

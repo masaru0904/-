@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会員専用 | 大分県中小企業診断士協会</title>
+    <meta name="description" content="大分県中小企業診断士協会の会員向け情報、研修・勉強会情報、会員専用資料ダウンロードページです。">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            padding: calc(var(--header-height) + var(--spacing-16)) 0 var(--spacing-16);
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .page-hero h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-4);
+        }
+
+        .page-hero p {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-6);
+            font-size: var(--font-size-sm);
+            opacity: 0.8;
+        }
+
+        .content-section {
+            padding: var(--spacing-16) 0;
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--color-gray-50);
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .member-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-8);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .member-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .member-card h3 {
+            font-size: var(--font-size-xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .member-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-4);
+        }
+
+        .training-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .training-item {
+            display: flex;
+            gap: var(--spacing-6);
+            padding: var(--spacing-6);
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-bottom: var(--spacing-4);
+            transition: all var(--transition);
+        }
+
+        .training-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .training-date {
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .training-date .month {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-500);
+        }
+
+        .training-date .day {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+
+        .training-info h4 {
+            font-size: var(--font-size-lg);
+            color: var(--color-gray-800);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .training-info p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+        }
+
+        .training-badge {
+            display: inline-block;
+            padding: var(--spacing-1) var(--spacing-3);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            background: var(--color-member);
+            color: var(--color-white);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .site-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .site-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4);
+            padding: var(--spacing-5);
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .site-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .site-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--color-gray-200);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gray-400);
+            flex-shrink: 0;
+        }
+
+        .site-info h4 {
+            font-size: var(--font-size-base);
+            color: var(--color-gray-800);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .site-info p {
+            font-size: var(--font-size-xs);
+            color: var(--color-gray-500);
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-6);
+        }
+
+        .download-item {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-4);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+
+        .download-item:hover {
+            background: var(--color-gray-50);
+        }
+
+        .download-icon {
+            width: 50px;
+            height: 50px;
+            background: #dc2626;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: var(--font-size-xs);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .download-info h4 {
+            font-size: var(--font-size-base);
+            color: var(--color-gray-800);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .download-info p {
+            font-size: var(--font-size-xs);
+            color: var(--color-gray-500);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            font-size: var(--font-size-sm);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .login-section {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+        }
+
+        .login-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-10);
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .login-card h3 {
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .login-card p {
+            color: var(--color-gray-600);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-4);
+        }
+
+        .login-form input {
+            padding: var(--spacing-4);
+            border: 2px solid var(--color-gray-200);
+            border-radius: var(--radius);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast);
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        @media (max-width: 1024px) {
+            .member-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .site-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .member-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .site-list {
+                grid-template-columns: 1fr;
+            }
+
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .training-item {
+                flex-direction: column;
+                gap: var(--spacing-3);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="大分県中小企業診断士協会" class="logo-icon-img">
+                <div class="logo-text">大分県中小企業診断士協会<span>Oita SME Management Consultants Association</span></div>
+            </a>
+            <nav class="nav" id="main-nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">協会について</a>
+                <a href="consultant.html" class="nav-link">診断士とは</a>
+                <a href="services.html" class="nav-link">企業の方へ</a>
+                <a href="members.html" class="nav-link active">会員専用</a>
+                <a href="news.html" class="nav-link">お知らせ</a>
+                <a href="contact.html" class="nav-link">お問い合わせ</a>
+            </nav>
+            <div class="header-actions"><a href="contact.html" class="btn btn-primary">無料相談</a></div>
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="メニュー"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <a href="index.html">ホーム</a><a href="about.html">協会について</a><a href="consultant.html">診断士とは</a>
+        <a href="services.html">企業の方へ</a><a href="members.html">会員専用</a><a href="news.html">お知らせ</a><a
+            href="contact.html">お問い合わせ</a>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb"><a href="index.html">ホーム</a><span>/</span><span>会員専用</span></div>
+            <h1>会員専用</h1>
+            <p>会員の皆様へのお知らせ・情報提供ページ</p>
+        </div>
+    </section>
+
+    <!-- 会員向けメニュー -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">会員向けサービス</h2>
+            <div class="member-grid">
+                <div class="member-card">
+                    <div class="member-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </div>
+                    <h3>研修・勉強会</h3>
+                    <p>会員向けの研修会・勉強会情報をご案内します。専門性向上のための継続学習をサポートします。</p>
+                    <a href="#training" class="btn btn-outline">詳しく見る</a>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                    </div>
+                    <h3>会員専用資料</h3>
+                    <p>会員限定の資料・様式・マニュアル等をダウンロードいただけます。</p>
+                    <a href="#download" class="btn btn-outline">詳しく見る</a>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3>会員サイト一覧</h3>
+                    <p>会員の皆様の個人サイト・事務所サイトへのリンク集です。</p>
+                    <a href="#sites" class="btn btn-outline">詳しく見る</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研修・勉強会情報 -->
+    <section class="content-section" id="training">
+        <div class="container">
+            <h2 class="section-title">研修・勉強会情報</h2>
+            <div class="training-list">
+                <div class="training-item">
+                    <div class="training-date">
+                        <span class="month">2月</span>
+                        <span class="day">28</span>
+                    </div>
+                    <div class="training-info">
+                        <span class="training-badge">会員向け</span>
+                        <h4>2月度 定例研修会</h4>
+                        <p>📍 オンライン開催（Zoom）｜🕐 19:00〜21:00</p>
+                        <p style="margin-top: var(--spacing-2);">テーマ：最新の補助金動向と申請支援のポイント</p>
+                    </div>
+                </div>
+
+                <div class="training-item">
+                    <div class="training-date">
+                        <span class="month">3月</span>
+                        <span class="day">15</span>
+                    </div>
+                    <div class="training-info">
+                        <span class="training-badge">会員向け</span>
+                        <h4>事業承継支援スキルアップ研修</h4>
+                        <p>📍 ソフトパークセンタービル 会議室｜🕐 14:00〜17:00</p>
+                        <p style="margin-top: var(--spacing-2);">テーマ：M&A実務の基礎知識</p>
+                    </div>
+                </div>
+
+                <div class="training-item">
+                    <div class="training-date">
+                        <span class="month">3月</span>
+                        <span class="day">28</span>
+                    </div>
+                    <div class="training-info">
+                        <span class="training-badge">会員向け</span>
+                        <h4>3月度 定例研修会</h4>
+                        <p>📍 オンライン開催（Zoom）｜🕐 19:00〜21:00</p>
+                        <p style="margin-top: var(--spacing-2);">テーマ：DX支援の実践事例</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会員サイト一覧 -->
+    <section class="content-section" id="sites">
+        <div class="container">
+            <h2 class="section-title">会員サイト一覧</h2>
+            <div class="site-list">
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇診断士事務所</h4>
+                        <p>経営コンサルティング・補助金申請</p>
+                    </div>
+                </a>
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇経営相談室</h4>
+                        <p>事業承継・M&A支援</p>
+                    </div>
+                </a>
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇コンサルティング</h4>
+                        <p>DX支援・IT導入</p>
+                    </div>
+                </a>
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇中小企業支援</h4>
+                        <p>創業支援・経営革新</p>
+                    </div>
+                </a>
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇経営サポート</h4>
+                        <p>財務改善・資金調達</p>
+                    </div>
+                </a>
+                <a href="#" class="site-item">
+                    <div class="site-avatar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg></div>
+                    <div class="site-info">
+                        <h4>〇〇ビジネスサポート</h4>
+                        <p>マーケティング・販路開拓</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会員専用資料 -->
+    <section class="content-section" id="download">
+        <div class="container">
+            <h2 class="section-title">会員専用資料ダウンロード</h2>
+            <div class="download-grid">
+                <div class="download-item">
+                    <div class="download-icon">PDF</div>
+                    <div class="download-info">
+                        <h4>令和6年度 事業報告書</h4>
+                        <p>PDF / 1.5MB</p>
+                        <a href="#" class="download-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>ダウンロード</a>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <div class="download-icon">PDF</div>
+                    <div class="download-info">
+                        <h4>会員名簿（最新版）</h4>
+                        <p>PDF / 800KB</p>
+                        <a href="#" class="download-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>ダウンロード</a>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <div class="download-icon" style="background: #2563eb;">DOC</div>
+                    <div class="download-info">
+                        <h4>経営診断報告書テンプレート</h4>
+                        <p>Word / 500KB</p>
+                        <a href="#" class="download-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>ダウンロード</a>
+                    </div>
+                </div>
+                <div class="download-item">
+                    <div class="download-icon" style="background: #16a34a;">XLS</div>
+                    <div class="download-info">
+                        <h4>財務分析シート</h4>
+                        <p>Excel / 300KB</p>
+                        <a href="#" class="download-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>ダウンロード</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ログイン -->
+    <section class="content-section login-section" id="login">
+        <div class="container">
+            <div class="login-card">
+                <h3>会員専用ページログイン</h3>
+                <p>より詳細な会員向け情報はログイン後にご覧いただけます。</p>
+                <form class="login-form">
+                    <input type="text" placeholder="ユーザーID" required>
+                    <input type="password" placeholder="パスワード" required>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">ログイン</button>
+                </form>
+                <p style="margin-top: var(--spacing-4); font-size: var(--font-size-sm); color: var(--color-gray-500);">
+                    ※ログイン情報をお忘れの方は事務局までお問い合わせください。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="大分県中小企業診断士協会" class="footer-logo-icon-img">
+                        <div class="footer-logo-text">大分県中小企業診断士協会</div>
+                    </div>
+                    <p>中小企業診断士は、経済産業大臣が認定する唯一の経営コンサルタント資格です。</p>
+                </div>
+                <div class="footer-nav">
+                    <h4>メニュー</h4>
+                    <ul>
+                        <li><a href="about.html">協会について</a></li>
+                        <li><a href="consultant.html">診断士とは</a></li>
+                        <li><a href="services.html">企業の方へ</a></li>
+                        <li><a href="news.html">お知らせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h4>サービス</h4>
+                    <ul>
+                        <li><a href="services.html#consulting">経営相談</a></li>
+                        <li><a href="services.html#subsidy">補助金申請</a></li>
+                        <li><a href="services.html#succession">事業承継</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>お問い合わせ</h4>
+                    <p>〒870-0037<br>大分市東春日町17番20号<br>ソフトパークセンタービル2F</p>
+                    <p class="tel">TEL: 097-538-9123</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 一般社団法人 大分県中小企業診断士協会</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

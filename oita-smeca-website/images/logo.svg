@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#004b93"/>
+      <stop offset="50%" style="stop-color:#0066b3"/>
+      <stop offset="100%" style="stop-color:#0080cc"/>
+    </linearGradient>
+  </defs>
+  <!-- 外側の正六角形 -->
+  <polygon points="50,3 93,27.5 93,72.5 50,97 7,72.5 7,27.5" fill="url(#blueGrad)" stroke="#003366" stroke-width="1"/>
+  <!-- 内側の装飾ライン -->
+  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+  <!-- 中央の「S」マーク（診断士協会の公式シンボル） -->
+  <path d="M35,35 Q35,25 50,25 Q65,25 65,35 Q65,45 50,50 Q35,55 35,65 Q35,75 50,75 Q65,75 65,65" 
+        fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
